@@ -40,7 +40,7 @@ Node 22 is what this project was built with.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` builds with `GITHUB_PAGES=true`, which sets the site to `https://mowleed2000.github.io` and the base path to `/malab-restaurant`. Push to `main` on `mowleed2000/malab-restaurant`, and in the repository settings set Pages to deploy from GitHub Actions.
+The workflow in `.github/workflows/pages.yml` builds with `GITHUB_PAGES=true`, which sets the site to `https://mowleed2000.github.io` and the base path to `/malab`. The live site is `https://mowleed2000.github.io/malab/`. Push to `main` on `mowleed2000/malab`, with Pages set to deploy from GitHub Actions.
 
 Local development stays at `/`:
 

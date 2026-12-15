@@ -48,5 +48,6 @@ export function absoluteUrl(site: URL | undefined, path: string): string | undef
   if (!site) return undefined;
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const clean = path.startsWith("/") ? path : `/${path}`;
-  return new URL(`${base}${clean}`, site).href;
+  const withBase = base && (clean === base || clean.startsWith(`${base}/`)) ? clean : `${base}${clean}`;
+  return new URL(withBase, site).href;
 }

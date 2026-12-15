@@ -6,7 +6,7 @@ const site = pages ? "https://mowleed2000.github.io" : process.env.SITE_URL;
 
 export default defineConfig({
   site,
-  base: pages ? "/malab-restaurant" : "/",
+  base: pages ? "/malab" : "/",
   integrations: site ? [sitemap()] : [],
   compressHTML: true,
   build: {
