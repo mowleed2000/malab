@@ -1,4 +1,5 @@
 ---
+import { href } from "../data/paths";
 import { restaurant } from "../data/restaurant";
 ---
 
@@ -16,31 +17,28 @@ import { restaurant } from "../data/restaurant";
       </p>
     </div>
     <div>
-      <strong>On this site</strong>
+      <strong>The house</strong>
       <ul>
-        <li><a href="/#story">Story</a></li>
-        <li><a href="/menu">Menu</a></li>
-        <li><a href="/#reviews">Reviews</a></li>
-        <li><a href="/#visit">Visit</a></li>
+        <li><a href={href("/#story")}>Story</a></li>
+        <li><a href={href("/menu")}>Menu</a></li>
+        <li><a href={href("/#book")}>Book a table</a></li>
+        <li><a href={href("/#visit")}>Visit</a></li>
       </ul>
     </div>
     <div>
-      <strong>Order and maps</strong>
+      <strong>Order</strong>
       <ul>
         <li><a href={restaurant.deliveroo.href}>Deliveroo</a></li>
         <li><a href={restaurant.uberEats.href}>Uber Eats</a></li>
         <li><a href={restaurant.maps}>Google Maps</a></li>
-        <li><a href={restaurant.tiktok}>TikTok @malab_uk</a></li>
-        <li><a href={restaurant.fsa}>Food hygiene record</a></li>
+        <li><a href={restaurant.tiktok}>TikTok</a></li>
       </ul>
     </div>
   </div>
-  <p class="legal">
-    Menu names, descriptions and prices are from Malab’s Deliveroo listing, read on {restaurant.menuAsOf}. Uber Eats has shown different prices. Google rating {restaurant.google.rating} from {restaurant.google.count} reviews, and Uber Eats {restaurant.uberEats.rating}/5 from {restaurant.uberEats.count} reviews, are taken from the restaurant’s Google listing; live counts change. Photographs are generated placeholders, not pictures of this restaurant. No Just Eat listing and no public email address were found. Hours can change on bank holidays — call before you travel.
-  </p>
+  <p class="legal">Somali cooking on Uxbridge Road. Open every day from 8am until 11pm.</p>
 </footer>
 
 <div class="dock" data-dock transition:persist="dock">
+  <a class="btn btn-ghost" href={href("/#book")}>Book</a>
   <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order</a>
-  <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call</a>
 </div>

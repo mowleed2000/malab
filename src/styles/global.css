@@ -1079,6 +1079,93 @@ address {
   background: #8d3d32;
 }
 
+.book-section {
+  background: var(--cream);
+}
+
+.book-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: start;
+}
+
+.book-photo {
+  aspect-ratio: 3 / 4;
+  min-height: 520px;
+  position: sticky;
+  top: calc(var(--header) + 1rem);
+}
+
+.book-form,
+.book-done {
+  margin-top: 1.2rem;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 1rem;
+}
+
+.book-grid label,
+.book-notes {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.book-notes {
+  grid-column: 1 / -1;
+}
+
+.book-grid input,
+.book-grid select,
+.book-grid textarea {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  background: white;
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 1rem;
+  font-weight: 420;
+}
+
+.book-grid textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.book-submit {
+  margin-top: 1rem;
+}
+
+.book-error {
+  color: #8d3d32;
+  margin: 0.8rem 0 0;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+
+.book-done h3 {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 520;
+  letter-spacing: -0.03em;
+}
+
+.book-done p {
+  max-width: 36rem;
+}
+
 .band {
   background:
     radial-gradient(circle at 90% 10%, rgba(224, 174, 85, 0.28), transparent 24rem),
@@ -1194,6 +1281,7 @@ html.enhance [data-reveal].is-in {
   .rating-side,
   .themes,
   .visit-grid,
+  .book-layout,
   .order-grid,
   .footer-grid,
   .glossary {
@@ -1216,6 +1304,16 @@ html.enhance [data-reveal].is-in {
 
   .hero-actions .text-link {
     align-self: flex-start;
+  }
+
+  .book-grid,
+  .book-photo {
+    position: static;
+    min-height: 0;
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
   }
 
   .sig-grid,
@@ -1247,6 +1345,15 @@ html.enhance [data-reveal].is-in {
 }
 
 @media (max-width: 720px) {
+  .hero-media {
+    min-height: 42svh;
+  }
+
+  .hero .hero-actions,
+  .hero-meta li:last-child {
+    display: none;
+  }
+
   .sig-grid,
   .gallery-grid,
   .rating-side,

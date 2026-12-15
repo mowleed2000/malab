@@ -1,13 +1,27 @@
-import hero from "../assets/photos/hero-bariis.jpg";
-import lamb from "../assets/photos/lamb-hanid.jpg";
-import suqaar from "../assets/photos/beef-suqaar.jpg";
-import sambusa from "../assets/photos/sambusa.jpg";
+import hero from "../assets/photos/hero.jpg";
+import lamb from "../assets/photos/lamb.jpg";
+import fish from "../assets/photos/fish.jpg";
+import salad from "../assets/photos/salad.jpg";
 import shaah from "../assets/photos/shaah.jpg";
-import timiir from "../assets/photos/timiir.jpg";
-import platter from "../assets/photos/family-platter.jpg";
-import bass from "../assets/photos/sea-bass.jpg";
+import interior from "../assets/photos/interior.jpg";
+import feast from "../assets/photos/feast.jpg";
+import dessert from "../assets/photos/dessert.jpg";
+import table from "../assets/photos/table.jpg";
+import soup from "../assets/photos/soup.jpg";
+import shake from "../assets/photos/shake.jpg";
+import spread from "../assets/photos/spread.jpg";
 
-export const photos = { hero, lamb, suqaar, sambusa, shaah, timiir, platter, bass };
-
-export const placeholder =
-  "Placeholder photograph, generated for this website. Not a picture of Malab’s food, kitchen, or dining room.";
+export const photos = {
+  hero,
+  lamb,
+  fish,
+  salad,
+  shaah,
+  interior,
+  feast,
+  dessert,
+  table,
+  soup,
+  shake,
+  spread,
+};

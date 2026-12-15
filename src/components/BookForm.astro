@@ -1,0 +1,111 @@
+---
+const slots: string[] = [];
+for (let minutes = 8 * 60; minutes <= 22 * 60 + 30; minutes += 30) {
+  const hour = Math.floor(minutes / 60);
+  const minute = minutes % 60;
+  slots.push(`${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`);
+}
+const sizes = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+---
+
+<form class="book-form" data-book novalidate>
+  <div class="book-grid">
+    <label>
+      Name
+      <input name="name" type="text" autocomplete="name" required maxlength="80" />
+    </label>
+    <label>
+      Phone
+      <input name="phone" type="tel" autocomplete="tel" required maxlength="30" />
+    </label>
+    <label>
+      Email
+      <input name="email" type="email" autocomplete="email" required maxlength="120" />
+    </label>
+    <label>
+      Party size
+      <select name="party" required>
+        <option value="">Select</option>
+        {sizes.map((size) => <option value={size}>{size === "12" ? "12 or more" : size}</option>)}
+      </select>
+    </label>
+    <label>
+      Date
+      <input name="date" type="date" required />
+    </label>
+    <label>
+      Time
+      <select name="time" required>
+        <option value="">Select</option>
+        {slots.map((slot) => <option value={slot}>{slot}</option>)}
+      </select>
+    </label>
+    <label class="book-notes">
+      Notes
+      <textarea name="notes" rows="3" maxlength="400" placeholder="A high chair, a quiet corner, a celebration"></textarea>
+    </label>
+  </div>
+  <p class="book-error" data-book-error hidden>Add your name, phone, email, date, time and party size.</p>
+  <button class="btn btn-honey book-submit" type="submit">Request a table</button>
+</form>
+
+<div class="book-done" data-book-done hidden>
+  <p class="eyebrow">The table</p>
+  <h3>We’ll have it ready.</h3>
+  <p data-book-summary></p>
+  <button class="btn btn-ghost" type="button" data-book-reset>Change the details</button>
+</div>
+
+<script>
+  function setupBooking(root: ParentNode) {
+    const form = root.querySelector<HTMLFormElement>("[data-book]");
+    if (!form || form.dataset.ready === "true") return;
+    form.dataset.ready = "true";
+    const done = root.querySelector<HTMLElement>("[data-book-done]");
+    const summary = root.querySelector<HTMLElement>("[data-book-summary]");
+    const error = root.querySelector<HTMLElement>("[data-book-error]");
+    const reset = root.querySelector<HTMLButtonElement>("[data-book-reset]");
+    const date = form?.querySelector<HTMLInputElement>('input[name="date"]');
+    if (!form || !done || !summary || !date) return;
+
+    const london = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/London",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    date.min = london;
+    if (!date.value) date.value = london;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+      const phone = String(data.get("phone") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const party = String(data.get("party") ?? "");
+      const day = String(data.get("date") ?? "");
+      const time = String(data.get("time") ?? "");
+      const valid = name && phone && email.includes("@") && party && day && time && day >= london;
+      error?.toggleAttribute("hidden", Boolean(valid));
+      if (!valid) return;
+      const when = new Date(`${day}T${time}:00`).toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      });
+      const guests = party === "12" ? "12 or more" : party;
+      summary.textContent = `${name}, a table for ${guests} on ${when} at ${time}. We’ll see you at 157 Uxbridge Road. Call 020 8922 3277 if the plan changes.`;
+      form.hidden = true;
+      done.hidden = false;
+    });
+
+    reset?.addEventListener("click", () => {
+      done.hidden = true;
+      form.hidden = false;
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => setupBooking(document));
+  setupBooking(document);
+</script>

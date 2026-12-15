@@ -1,28 +1,29 @@
 ---
+import { href } from "../data/paths";
 import { restaurant } from "../data/restaurant";
 
 const path = Astro.url.pathname;
 const links = [
   { href: "/#story", label: "Story" },
   { href: "/menu", label: "Menu" },
-  { href: "/#signatures", label: "Signatures" },
+  { href: "/#book", label: "Book" },
   { href: "/#visit", label: "Visit" },
 ];
 ---
 
 <header class="header" data-header transition:persist="header">
-  <a class="logo" href="/">Malab</a>
+  <a class="logo" href={href("/")}>Malab</a>
   <nav class="nav-inline" aria-label="Primary">
     {
       links.map((link) => (
-        <a href={link.href} aria-current={link.href === "/menu" && path.startsWith("/menu") ? "page" : undefined}>
+        <a href={href(link.href)} aria-current={link.href === "/menu" && path.includes("/menu") ? "page" : undefined}>
           {link.label}
         </a>
       ))
     }
   </nav>
   <div class="header-actions">
-    <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call</a>
+    <a class="btn btn-ghost" href={href("/#book")}>Book</a>
     <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order</a>
   </div>
   <details class="nav">
@@ -32,13 +33,13 @@ const links = [
     </summary>
     <div class="nav-panel">
       <div class="nav-panel-links">
-        <a href="/">Home</a>
-        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a href={href("/")}>Home</a>
+        {links.map((link) => <a href={href(link.href)}>{link.label}</a>)}
       </div>
       <div class="hero-actions">
-        <a class="btn btn-ink" href={restaurant.deliveroo.href}>Order on Deliveroo</a>
-        <a class="btn btn-ghost" href={restaurant.uberEats.href}>Uber Eats</a>
-        <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call {restaurant.phoneDisplay}</a>
+        <a class="btn btn-ink" href={href("/#book")}>Book a table</a>
+        <a class="btn btn-ghost" href={restaurant.deliveroo.href}>Order on Deliveroo</a>
+        <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>{restaurant.phoneDisplay}</a>
       </div>
     </div>
   </details>

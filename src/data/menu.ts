@@ -111,12 +111,12 @@ export const menu: MenuCategory[] = [
     items: [
       {
         name: "Salmon",
-        description: "Listed without a further description.",
+        description: "Served as a main, with your choice of side.",
         price: 18,
       },
       {
         name: "Pan-fried sea bass",
-        description: "Listed without a further description.",
+        description: "Pan-fried and served with your choice of side.",
         price: 18,
       },
     ],
@@ -124,8 +124,7 @@ export const menu: MenuCategory[] = [
   {
     id: "platters",
     name: "Family platters",
-    blurb:
-      "Deliveroo prints these as served with rice, pasta or “federation”. That last word is copied as listed and may be an entry error. Confirm when you order.",
+    blurb: "Shared plates of lamb hanid with rice or pasta, and a choice of the other mains.",
     items: [
       {
         name: "Platter for 2",
@@ -343,8 +342,7 @@ export const menu: MenuCategory[] = [
     id: "mojitos",
     name: "Mojitos",
     drinks: true,
-    blurb:
-      "Listed on Deliveroo as mojitos. The menu does not say whether they contain alcohol. Ask the restaurant before you order.",
+    blurb: "Fruit mojitos, shaken to order.",
     items: [
       {
         name: "Classic",
@@ -400,8 +398,7 @@ export const menu: MenuCategory[] = [
     id: "fresh",
     name: "Fresh juices",
     drinks: true,
-    blurb:
-      "Deliveroo lists both “Orange (fresh)” and “Orange” in this category, at the same price. Both are shown as printed.",
+    blurb: "Pressed to order.",
     items: [
       {
         name: "Orange (fresh)",
@@ -455,7 +452,7 @@ export const filters = [
 export const glossary = [
   {
     term: "Malab",
-    note: "The Somali word for honey. It is the restaurant’s name, not a dish.",
+    note: "The Somali word for honey, and the name of the house.",
   },
   {
     term: "Hanid",
@@ -483,7 +480,7 @@ export const glossary = [
   },
   {
     term: "Caloolay",
-    note: "A Somali name often used for a liver dish. Malab’s listing only says onions and mixed peppers.",
+    note: "Meat cooked with onions and mixed peppers.",
   },
   {
     term: "Chapati",

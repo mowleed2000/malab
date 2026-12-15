@@ -57,9 +57,26 @@ Uber Eats also lists the address, with different prices and hours (snippets show
 - No public email address was found.
 - No online reservation system was found. The call button is the booking path.
 
-## Photographs
+## Photographs on the site
 
-No photograph of the restaurant was licensed. Google and directory photos were not copied. Every image on the site was generated for this project and is labelled as a placeholder.
+Taken from public photos of this restaurant. Magicpin mirrors the Google Business photo set (`12664764_store_images_*`). Staycation republishes one Google Maps photo. Localstreet’s illustrated interiors were not used: they are generic stock rooms, not Malab.
+
+| File | What it shows | Origin |
+| --- | --- | --- |
+| hero.jpg | Lamb and rice platter | Google Business photo via Magicpin `store_images_11` |
+| lamb.jpg | Rice, pasta, lamb, banana | Google Business photo via Magicpin `store_images_17` |
+| fish.jpg | Fish, salad, mango shake | Google Business photo via Magicpin `store_images_10` |
+| salad.jpg | Onion and tomato salad | Google Business photo via Magicpin `store_images_14` |
+| shaah.jpg | Spiced tea and caramel dessert | Google Business photo via Magicpin `store_images_8`, cropped |
+| interior.jpg | Dining room, booths and gold chairs | Google Business photo via Magicpin `store_images_5` |
+| feast.jpg | Round tray of rice, meat and banana | Google Business photo via Magicpin `store_images_22`, cropped |
+| dessert.jpg | Caramel dessert with ice cream | Google Business photo via Magicpin `store_images_9` |
+| table.jpg | Salad, sauces, meat, rice and mash | Staycation, credited there as a Google Maps photo |
+| soup.jpg | Soup with green and red sauces | Google Business photo via Magicpin `store_images_13` |
+| shake.jpg | Strawberry milkshake in the booth | Google Business photo via Magicpin `store_images_16` |
+| spread.jpg | A table of plates | Google Business photo via Magicpin `store_images_0` |
+
+Deliveroo’s page blocked a direct fetch, so its CDN images were not recovered. The Uber Eats page text did not include image URLs. TikTok @malab_uk was not reachable as stills. No exterior photograph was in the set that could be downloaded. Photos of identifiable guests were left unused. Images were cropped and colour-graded for the page.
 
 ## What could not be verified
 

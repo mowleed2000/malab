@@ -46,5 +46,7 @@ export const mapEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=-0
 
 export function absoluteUrl(site: URL | undefined, path: string): string | undefined {
   if (!site) return undefined;
-  return new URL(path, site).href;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return new URL(`${base}${clean}`, site).href;
 }

@@ -38,15 +38,19 @@ SITE_URL=https://example.com npm run build
 
 Node 22 is what this project was built with.
 
-## Replace the photographs
+## GitHub Pages
 
-Every food picture is a generated placeholder. They are not photographs of Malab. Each one is labelled on the page.
+The workflow in `.github/workflows/pages.yml` builds with `GITHUB_PAGES=true`, which sets the site to `https://mowleed2000.github.io` and the base path to `/malab-restaurant`. Push to `main` on `mowleed2000/malab-restaurant`, and in the repository settings set Pages to deploy from GitHub Actions.
 
-Swap the files in `src/assets/photos/` (keep the filenames, or update `src/data/photos.ts`), then rebuild. Regenerate the social image with:
+Local development stays at `/`:
 
 ```bash
-npm run og
+npm run dev
 ```
+
+## Photographs
+
+The files in `src/assets/photos/` are photographs of the restaurant, graded for the site. Origins are listed in `SOURCES.md`. Replace a file and rebuild to swap one.
 
 ## Update the menu
 
