@@ -1,0 +1,59 @@
+---
+import { filters, formatPrice, menu, menuCount, slugify } from "../data/menu";
+
+const total = menuCount();
+---
+
+<div data-menu>
+  <div class="menu-tools">
+    <form class="menu-search" role="search" data-menu-form>
+      <label class="sr-only" for="menu-search">Search dishes</label>
+      <input id="menu-search" type="search" data-q placeholder="Search hanid, suqaar, shaah…" autocomplete="off" />
+      <p class="menu-count" data-count aria-live="polite">{total} dishes</p>
+    </form>
+    <div class="chips" role="group" aria-label="Filter the menu">
+      {
+        filters.map((filter, index) => (
+          <button
+            type="button"
+            class:list={["chip", { "is-on": index === 0 }]}
+            data-chip={filter.id}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="empty" data-empty hidden>Nothing matches. Try hanid, tea, or platter.</p>
+
+  {
+    menu.map((category) => (
+      <section class="menu-section" data-section={category.id} aria-labelledby={`cat-${category.id}`}>
+        <h2 id={`cat-${category.id}`}>{category.name}</h2>
+        {category.blurb && <p class="blurb">{category.blurb}</p>}
+        <div class="dish-list">
+          {category.items.map((item) => (
+            <article
+              class="dish"
+              id={slugify(`${category.id}-${item.name}`)}
+              data-item
+              data-popular={item.popular ? "true" : "false"}
+              data-drink={category.drinks ? "true" : "false"}
+              data-hay={`${item.name} ${item.description} ${category.name}`.toLowerCase()}
+            >
+              <h3>
+                {item.name}
+                {item.popular && <span class="tag">Popular</span>}
+              </h3>
+              <p class="price">{formatPrice(item.price)}</p>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</div>

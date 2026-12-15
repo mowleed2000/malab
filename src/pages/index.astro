@@ -1,0 +1,364 @@
+---
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import { findDish, formatPrice, slugify } from "../data/menu";
+import { photos, placeholder } from "../data/photos";
+import { restaurant } from "../data/restaurant";
+
+const description =
+  "Somali restaurant at 157 Uxbridge Road, West Ealing. Lamb hanid, beef suqaar, sambus and shaah. Open daily 8am–11pm. 4.8 on Google from 124 reviews. Order on Deliveroo or Uber Eats, or call 020 8922 3277.";
+
+const hanid = findDish("meat", "Lamb Hanid (lamb shank)");
+const suqaar = findDish("meat", "Beef suqaar");
+const sambus = findDish("starters", "Sambus");
+const shaah = findDish("hot", "Shaah Somali");
+const timiir = findDish("desserts", "Timiir cake");
+const platter = findDish("platters", "Platter for 2");
+
+const preview = [hanid, suqaar, sambus, shaah, timiir, platter];
+const ticker = ["Lamb hanid", "Beef suqaar", "Sambus", "Shaah Somali", "Bariis", "Timiir", "Soor", "Chapati"];
+
+const signatures = [
+  { dish: hanid, src: photos.lamb, className: "card card-lamb", sizes: "(max-width: 980px) 100vw, 42vw" },
+  { dish: suqaar, src: photos.suqaar, className: "card card-wide", sizes: "(max-width: 980px) 100vw, 50vw" },
+  { dish: sambus, src: photos.sambusa, className: "card", sizes: "(max-width: 720px) 100vw, 25vw" },
+  { dish: shaah, src: photos.shaah, className: "card", sizes: "(max-width: 720px) 100vw, 25vw" },
+];
+---
+
+<Base title="Malab Somali Restaurant | West Ealing, London" description={description}>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">West Ealing · Somali restaurant</p>
+        <h1 id="hero-title">Malab</h1>
+        <p class="lede">
+          Somali cooking on Uxbridge Road. Slow-cooked lamb, spiced rice, sambus and shaah, from breakfast until late.
+        </p>
+        <p class="hero-address">{restaurant.street}, {restaurant.area}, {restaurant.postcode}</p>
+        <ul class="hero-meta">
+          <li>{restaurant.google.rating} · {restaurant.google.count} Google reviews</li>
+          <li>{restaurant.priceRange}</li>
+          <li>Daily {restaurant.hours.label}</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order on Deliveroo</a>
+          <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call {restaurant.phoneDisplay}</a>
+          <a class="text-link" href="/menu">Read the menu</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <Photo
+          src={photos.hero}
+          alt={`${placeholder} Spiced rice with a lamb shank, fried onions, raisins and a grilled banana.`}
+          sizes="(max-width: 980px) 100vw, 58vw"
+          priority
+          class="hero-img"
+        />
+        <aside class="hero-card">
+          <p class="kicker">On the menu</p>
+          <strong>Lamb Hanid</strong>
+          <p class="price">{formatPrice(hanid.price)}</p>
+          <p>Slow-steamed lamb shank.</p>
+        </aside>
+        <p class="photo-flag">Placeholder photo</p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {
+          [0, 1].map(() => (
+            <div class="marquee-group">
+              {ticker.map((item) => (
+                <>
+                  <span>{item}</span>
+                  <span aria-hidden="true">◆</span>
+                </>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">The house</p>
+          <h2 id="story-title">Honey, spice, and a full day’s service.</h2>
+        </div>
+        <div class="prose" data-reveal style="--d: 80ms">
+          <p>
+            Malab is the Somali word for honey. The restaurant at {restaurant.street}, {restaurant.area}, cooks Somali food for the street around it: dine-in and takeaway, seven days a week, from 8 in the morning until 11 at night.
+          </p>
+          <p>
+            Public listings describe it as halal, family-friendly, and happy to take a group. Guests, in summaries of Google reviews, talk about generous portions, lamb hanid, a calm room, a prayer room, and spiced tea offered as a welcome. Those are other people’s reports. Call the restaurant if any of that decides your visit.
+          </p>
+        </div>
+      </div>
+      <div class="story-layout">
+        <figure class="frame portrait" data-reveal>
+          <Photo
+            src={photos.shaah}
+            alt={`${placeholder} A glass of milky spiced tea with cardamom and cinnamon.`}
+            sizes="(max-width: 980px) 100vw, 38vw"
+          />
+          <figcaption class="photo-flag">Placeholder photo</figcaption>
+        </figure>
+        <blockquote class="pull" data-reveal style="--d: 100ms">
+          Malab. Somali for honey.
+          <span>
+            Shaah Somali is {formatPrice(shaah.price)} on the current menu: spiced tea with milk. Directories summarising Google reviews say a pot often comes as a welcome, which is not the same thing as a listed price. Ask at the table.
+          </span>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section sig" id="signatures" aria-labelledby="sig-title">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">From the menu</p>
+          <h2 id="sig-title">Four places to start.</h2>
+        </div>
+        <p class="measure" data-reveal style="--d: 80ms">
+          All four are on the Deliveroo menu read on {restaurant.menuAsOf}. Lamb hanid and beef suqaar are marked popular there. Sambus and shaah are the Somali welcome, whether or not an app badges them.
+        </p>
+      </div>
+      <div class="sig-grid">
+        {
+          signatures.map((item, index) => (
+            <a class={item.className} href={`/menu#${slugify(`${item.dish.categoryId}-${item.dish.name}`)}`} data-reveal style={`--d: ${index * 70}ms`}>
+              <Photo
+                src={item.src}
+                alt={`${placeholder} ${item.dish.name}.`}
+                sizes={item.sizes}
+              />
+              <div class="card-body">
+                {item.dish.popular && <span class="tag">Popular</span>}
+                <h3>{item.dish.name}</h3>
+                <p>{item.dish.description}</p>
+                <p class="price">{formatPrice(item.dish.price)}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section menu-preview" id="menu" aria-labelledby="menu-title">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">The menu</p>
+          <h2 id="menu-title">A short list. The rest is one page away.</h2>
+        </div>
+        <p class="measure" data-reveal style="--d: 80ms">
+          Mains come with a choice of rice, pasta, soor, chapati, or mixed vegetables. Prices below are Deliveroo’s, as of {restaurant.menuAsOf}.
+        </p>
+      </div>
+      <div class="dish-list" data-reveal>
+        {
+          preview.map((item) => (
+            <article class="dish">
+              <h3>
+                {item.name}
+                {item.popular && <span class="tag">Popular</span>}
+              </h3>
+              <p class="price">{formatPrice(item.price)}</p>
+              <p>{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p data-reveal>
+        <a class="btn btn-ink" href="/menu">Open the full menu</a>
+      </p>
+    </section>
+
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="rating-row">
+        <figure class="rating-figure" data-reveal>
+          <p class="eyebrow">Google</p>
+          <strong>{restaurant.google.rating}</strong>
+          <div class="stars" role="img" aria-label={`${restaurant.google.rating} out of 5`}>
+            {
+              [0, 1, 2, 3].map(() => (
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill="currentColor" d="M10 1.6 12.4 7l5.8.5-4.4 3.8 1.4 5.6L10 14.2 4.8 16.9 6.2 11.3 1.8 7.5 7.6 7z" />
+                </svg>
+              ))
+            }
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <defs>
+                <linearGradient id="partial-star">
+                  <stop offset="80%" stop-color="#e0ae55" />
+                  <stop offset="80%" stop-color="rgba(224,174,85,0.25)" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#partial-star)" d="M10 1.6 12.4 7l5.8.5-4.4 3.8 1.4 5.6L10 14.2 4.8 16.9 6.2 11.3 1.8 7.5 7.6 7z" />
+            </svg>
+          </div>
+          <figcaption>{restaurant.google.count} Google reviews · {restaurant.priceRange}</figcaption>
+        </figure>
+        <div class="rating-side" data-reveal style="--d: 80ms">
+          <p class="stat">
+            <b>4.7/5</b>
+            <span>Uber Eats · {restaurant.uberEats.count} reviews</span>
+          </p>
+          <p class="stat">
+            <b>{restaurant.deliveroo.rating}</b>
+            <span>Deliveroo · {restaurant.deliveroo.count} ratings</span>
+          </p>
+          <p class="stat">
+            <b>Daily</b>
+            <span>{restaurant.hours.label}</span>
+          </p>
+        </div>
+      </div>
+      <h2 id="reviews-title" class="sr-only">What guests mention</h2>
+      <div class="themes">
+        <article class="theme" data-reveal>
+          <h3>The cooking</h3>
+          <p>
+            Directory summaries of Google reviews mention lamb hanid, generous portions, and fair prices. Lentil soup and a sticky pudding come up too. Lentil soup is not on the Deliveroo menu used here. Date cake is: timiir cake, {formatPrice(timiir.price)}.
+          </p>
+        </article>
+        <article class="theme" data-reveal style="--d: 80ms">
+          <h3>The welcome</h3>
+          <p>
+            The same summaries describe friendly staff, a calm room, and a prayer room. Spiced tea is described as complimentary. This site does not print made-up quotations or star a stranger’s words.
+          </p>
+        </article>
+        <article class="theme" data-reveal style="--d: 140ms">
+          <h3>The day</h3>
+          <p>
+            Doors are listed open at 8am, so the room covers a morning sitting as well as lunch and dinner. Coffee, dessert, dine-in and takeaway are all part of the public listing. Cards and contactless are the payment methods Google records.
+          </p>
+        </article>
+      </div>
+      <p class="caption" data-reveal>
+        These are themes from public roundups of Google reviews, not verbatim quotes and not written by Malab. The 4.8 and 124, and the Uber Eats 4.7 from 38, are the figures on the Google listing used for this site. Other directories have shown roughly 4.9 from about 100 reviews. Counts move.
+      </p>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-head" data-reveal>
+        <p class="eyebrow">Pictures</p>
+        <h2 id="gallery-title">Stand-in photographs, clearly marked.</h2>
+        <p>
+          Malab’s own photography was not available to license. Every picture on this site is a generated placeholder so the page can show the food. None of them were taken in the restaurant. Replace the files in <code>src/assets/photos</code> with the kitchen’s own.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="frame shot-wide" data-reveal>
+          <Photo src={photos.platter} alt={`${placeholder} A shared tray of rice, lamb, chicken and bread.`} sizes="(max-width: 980px) 100vw, 62vw" />
+          <figcaption class="photo-flag">Placeholder</figcaption>
+        </figure>
+        <figure class="frame" data-reveal style="--d: 80ms">
+          <Photo src={photos.timiir} alt={`${placeholder} A slice of dark date cake.`} sizes="(max-width: 980px) 100vw, 32vw" />
+          <figcaption class="photo-flag">Placeholder</figcaption>
+        </figure>
+        <figure class="frame" data-reveal>
+          <Photo src={photos.bass} alt={`${placeholder} Pan-fried fish with rice, greens and lemon.`} sizes="(max-width: 720px) 100vw, 32vw" />
+          <figcaption class="photo-flag">Placeholder</figcaption>
+        </figure>
+        <figure class="frame" data-reveal style="--d: 80ms">
+          <Photo src={photos.sambusa} alt={`${placeholder} Golden fried sambusas with a green sauce.`} sizes="(max-width: 720px) 100vw, 32vw" />
+          <figcaption class="photo-flag">Placeholder</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="visit" aria-labelledby="visit-title">
+      <div class="visit-grid">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2 id="visit-title">On Uxbridge Road, all day.</h2>
+          <p class="open-pill" data-open-pill>
+            <span class="dot" aria-hidden="true"></span>
+            <span data-open-label>Daily {restaurant.hours.label}</span>
+          </p>
+          <address>
+            <strong>{restaurant.name}</strong><br />
+            {restaurant.street}<br />
+            {restaurant.area}<br />
+            {restaurant.city} {restaurant.postcode}
+          </address>
+          <p>
+            <a class="btn btn-ink" href={`tel:${restaurant.phoneTel}`}>Call {restaurant.phoneDisplay}</a>
+          </p>
+          <p>
+            <a href={restaurant.directions}>Directions in Google Maps</a>
+          </p>
+          <table class="hours">
+            <caption class="sr-only">Opening hours, the same every day</caption>
+            <tbody>
+              {
+                restaurant.hours.days.map((day) => (
+                  <tr data-day={day}>
+                    <th scope="row">{day}</th>
+                    <td>{restaurant.hours.label}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <ul class="facts">
+            <li>West Ealing station is about a 6-minute walk, on the Elizabeth line and Great Western Railway, and is step-free. Dane Road bus stop (Stop N) is about a minute away. Ealing Broadway is about 18 minutes on foot. Times are Localstreet’s, from TfL and OpenStreetMap, not measured for this site.</li>
+            <li>Near Mattock Lane, on Uxbridge Road.</li>
+            <li>Dine-in and takeaway. Groups are welcomed. A prayer room is reported on site.</li>
+            <li>Described in public listings as halal. Confirm with the kitchen if you need that in writing.</li>
+            <li>Credit cards, debit cards and contactless, as listed on Google.</li>
+            <li>
+              Food hygiene rating 3, generally satisfactory. Inspected 17 August 2026 by Ealing.
+              <a href={restaurant.fsa}>FSA record 1939977</a>.
+            </li>
+            <li>No online booking page was found. For a table or a large group, call.</li>
+          </ul>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            title="Map showing Malab Somali Restaurant at 157 Uxbridge Road, West Ealing"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-0.3280%2C51.5076%2C-0.3048%2C51.5148&layer=mapnik&marker=51.511221%2C-0.316454"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="order" aria-labelledby="order-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Order</p>
+          <h2 id="order-title">Delivery, or a phone call.</h2>
+        </div>
+        <p class="measure">
+          Deliveroo has the menu this site is built from. Uber Eats lists the same address; its prices and hours have differed, and one of its listings has appeared closed. No Just Eat page was found on {restaurant.menuAsOf}.
+        </p>
+      </div>
+      <div class="order-grid">
+        <a class="order-card" href={restaurant.deliveroo.href}>
+          <div>
+            <h3>Deliveroo</h3>
+            <p>{restaurant.deliveroo.rating} from {restaurant.deliveroo.count} ratings on Deliveroo’s own page.</p>
+          </div>
+          <span class="btn btn-honey">Order on Deliveroo</span>
+        </a>
+        <a class="order-card" href={restaurant.uberEats.href}>
+          <div>
+            <h3>Uber Eats</h3>
+            <p>{restaurant.uberEats.rating}/5 from {restaurant.uberEats.count} reviews, via the Google listing.</p>
+          </div>
+          <span class="btn btn-ghost">Order on Uber Eats</span>
+        </a>
+        <a class="order-card" href={`tel:${restaurant.phoneTel}`}>
+          <div>
+            <h3>Call to book</h3>
+            <p>Speak to the restaurant for a table, a group, or an allergen question. No public email was found.</p>
+          </div>
+          <span class="btn btn-ghost">{restaurant.phoneDisplay}</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Base>

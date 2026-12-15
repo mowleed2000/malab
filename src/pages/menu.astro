@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import MenuBoard from "../components/MenuBoard.astro";
+import { glossary, menu, menuCount } from "../data/menu";
+import { absoluteUrl, restaurant } from "../data/restaurant";
+
+const description = `Malab’s menu: lamb hanid, beef suqaar, sambus, fish, platters, shaah and desserts. Prices from Deliveroo on ${restaurant.menuAsOf}. 157 Uxbridge Road, West Ealing.`;
+
+const menuSchema = {
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  name: "Malab Somali Restaurant menu",
+  description: `Prices and descriptions from Malab’s Deliveroo menu, read on ${restaurant.menuAsOf}.`,
+  inLanguage: "en-GB",
+  hasMenuSection: menu.map((category) => ({
+    "@type": "MenuSection",
+    name: category.name,
+    description: category.blurb,
+    hasMenuItem: category.items.map((item) => ({
+      "@type": "MenuItem",
+      name: item.name,
+      description: item.description,
+      offers: {
+        "@type": "Offer",
+        price: item.price.toFixed(2),
+        priceCurrency: "GBP",
+      },
+    })),
+  })),
+};
+
+const menuUrl = absoluteUrl(Astro.site, "/menu");
+if (menuUrl) Object.assign(menuSchema, { url: menuUrl });
+---
+
+<Base title="Menu | Malab Somali Restaurant, West Ealing" description={description}>
+  <main id="main">
+    <header class="page-hero">
+      <p class="eyebrow">{menuCount()} dishes · {restaurant.menuAsOf}</p>
+      <h1>The menu.</h1>
+      <p class="lede">
+        Names, descriptions and prices from Malab’s Deliveroo listing. Mains include a choice of rice, pasta, soor, chapati, or mixed vegetables. If you have an allergy, call {restaurant.phoneDisplay} before you order — allergen detail is not on the listing this site used.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order on Deliveroo</a>
+        <a class="btn btn-ghost" href={restaurant.uberEats.href}>Uber Eats</a>
+        <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call to book</a>
+      </div>
+    </header>
+    <section class="section" aria-labelledby="board-title" style="padding-top: 1.5rem">
+      <h2 id="board-title" class="sr-only">Dishes, prices and filters</h2>
+      <MenuBoard />
+      <p class="note">
+        Where Deliveroo repeats a short drink name in more than one category, the category is added here so mango, orange and the rest stay distinct. “Chocolate” is spelled “Chocadte” on the Deliveroo milkshake line; that typo is corrected above. Uber Eats has listed some of the same dishes at different prices.
+      </p>
+    </section>
+    <section class="section" style="padding-top: 0" aria-labelledby="glossary-title">
+      <p class="eyebrow">Names</p>
+      <h2 id="glossary-title">A short reading guide.</h2>
+      <div class="glossary">
+        {
+          glossary.map((entry) => (
+            <article>
+              <h3>{entry.term}</h3>
+              <p>{entry.note}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="note">Suqaar’s pronunciation, soo-kaar, follows a published Somali-food guide. The other notes explain the words on this menu. They are not extra dishes.</p>
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(menuSchema)} />
+</Base>

@@ -1,0 +1,46 @@
+---
+import { restaurant } from "../data/restaurant";
+---
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <strong>Malab Somali Restaurant</strong>
+      <p>
+        {restaurant.street}<br />
+        {restaurant.area}, {restaurant.city} {restaurant.postcode}
+      </p>
+      <p>
+        <a href={`tel:${restaurant.phoneTel}`}>{restaurant.phoneDisplay}</a><br />
+        Open daily {restaurant.hours.label}
+      </p>
+    </div>
+    <div>
+      <strong>On this site</strong>
+      <ul>
+        <li><a href="/#story">Story</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/#reviews">Reviews</a></li>
+        <li><a href="/#visit">Visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>Order and maps</strong>
+      <ul>
+        <li><a href={restaurant.deliveroo.href}>Deliveroo</a></li>
+        <li><a href={restaurant.uberEats.href}>Uber Eats</a></li>
+        <li><a href={restaurant.maps}>Google Maps</a></li>
+        <li><a href={restaurant.tiktok}>TikTok @malab_uk</a></li>
+        <li><a href={restaurant.fsa}>Food hygiene record</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">
+    Menu names, descriptions and prices are from Malab’s Deliveroo listing, read on {restaurant.menuAsOf}. Uber Eats has shown different prices. Google rating {restaurant.google.rating} from {restaurant.google.count} reviews, and Uber Eats {restaurant.uberEats.rating}/5 from {restaurant.uberEats.count} reviews, are taken from the restaurant’s Google listing; live counts change. Photographs are generated placeholders, not pictures of this restaurant. No Just Eat listing and no public email address were found. Hours can change on bank holidays — call before you travel.
+  </p>
+</footer>
+
+<div class="dock" data-dock transition:persist="dock">
+  <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order</a>
+  <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call</a>
+</div>

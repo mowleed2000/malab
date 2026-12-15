@@ -1,0 +1,45 @@
+---
+import { restaurant } from "../data/restaurant";
+
+const path = Astro.url.pathname;
+const links = [
+  { href: "/#story", label: "Story" },
+  { href: "/menu", label: "Menu" },
+  { href: "/#signatures", label: "Signatures" },
+  { href: "/#visit", label: "Visit" },
+];
+---
+
+<header class="header" data-header transition:persist="header">
+  <a class="logo" href="/">Malab</a>
+  <nav class="nav-inline" aria-label="Primary">
+    {
+      links.map((link) => (
+        <a href={link.href} aria-current={link.href === "/menu" && path.startsWith("/menu") ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="header-actions">
+    <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call</a>
+    <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order</a>
+  </div>
+  <details class="nav">
+    <summary>
+      <span class="open-label">Menu</span>
+      <span class="close-label">Close</span>
+    </summary>
+    <div class="nav-panel">
+      <div class="nav-panel-links">
+        <a href="/">Home</a>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href={restaurant.deliveroo.href}>Order on Deliveroo</a>
+        <a class="btn btn-ghost" href={restaurant.uberEats.href}>Uber Eats</a>
+        <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call {restaurant.phoneDisplay}</a>
+      </div>
+    </div>
+  </details>
+</header>
