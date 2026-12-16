@@ -4,8 +4,8 @@
   "description": "Somali restaurant at 157 Uxbridge Road, West Ealing, London.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#14110e",
-  "theme_color": "#14110e",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "en-GB",
   "icons": [
     {

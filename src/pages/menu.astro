@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import MenuBoard from "../components/MenuBoard.astro";
+import OrderLink from "../components/OrderLink.astro";
 import { glossary, menu, menuCount } from "../data/menu";
 import { href } from "../data/paths";
 import { absoluteUrl, restaurant } from "../data/restaurant";
@@ -38,14 +39,14 @@ if (menuUrl) Object.assign(menuSchema, { url: menuUrl });
   <main id="main">
     <header class="page-hero">
       <p class="eyebrow">{menuCount()} dishes</p>
-      <h1>The menu.</h1>
+      <h1>Menu</h1>
       <p class="lede">
-        Lamb hanid, beef suqaar, fish and platters. Every main comes with rice, pasta, soor, chapati or mixed vegetables. Tell us about allergies when you book, or call {restaurant.phoneDisplay}.
+        Lamb hanid, beef suqaar, fish and platters. Mains are served with rice, pasta, soor, chapati or mixed vegetables. If you have an allergy, please call {restaurant.phoneDisplay} before you order.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-honey" href={href("/#book")}>Book a table</a>
-        <a class="btn btn-ghost" href={restaurant.deliveroo.href}>Deliveroo</a>
-        <a class="btn btn-ghost" href={restaurant.uberEats.href}>Uber Eats</a>
+        <a class="btn btn-ink" href={href("/#book")}>Book a table</a>
+        <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
+        <OrderLink brand="ubereats" href={restaurant.uberEats.href} />
       </div>
     </header>
     <section class="section" aria-labelledby="board-title" style="padding-top: 1.5rem">
@@ -54,7 +55,7 @@ if (menuUrl) Object.assign(menuSchema, { url: menuUrl });
     </section>
     <section class="section" style="padding-top: 0" aria-labelledby="glossary-title">
       <p class="eyebrow">Names</p>
-      <h2 id="glossary-title">A short reading guide.</h2>
+      <h2 id="glossary-title">Dish names.</h2>
       <div class="glossary">
         {
           glossary.map((entry) => (
@@ -65,7 +66,7 @@ if (menuUrl) Object.assign(menuSchema, { url: menuUrl });
           ))
         }
       </div>
-      <p class="note">Suqaar is pronounced soo-kaar. The rest of the names are the language of the Somali table.</p>
+      <p class="note">Suqaar is pronounced soo-kaar.</p>
     </section>
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(menuSchema)} />

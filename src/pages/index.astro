@@ -1,5 +1,6 @@
 ---
 import BookForm from "../components/BookForm.astro";
+import OrderLink from "../components/OrderLink.astro";
 import Photo from "../components/Photo.astro";
 import Base from "../layouts/Base.astro";
 import { findDish, formatPrice, slugify } from "../data/menu";
@@ -8,7 +9,7 @@ import { photos } from "../data/photos";
 import { restaurant } from "../data/restaurant";
 
 const description =
-  "Somali restaurant at 157 Uxbridge Road, West Ealing. Lamb hanid, beef suqaar, sambus and shaah. Open daily 8am–11pm. 4.8 on Google from 124 reviews. Order on Deliveroo or Uber Eats, or call 020 8922 3277.";
+  "Somali restaurant at 157 Uxbridge Road, West Ealing. Open daily 8am–11pm. 4.8 from 124 Google reviews. Order on Deliveroo or Uber Eats, or call 020 8922 3277.";
 
 const hanid = findDish("meat", "Lamb Hanid (lamb shank)");
 const suqaar = findDish("meat", "Beef suqaar");
@@ -33,10 +34,10 @@ const signatures = [
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">West Ealing · Somali restaurant</p>
+        <p class="eyebrow">West Ealing</p>
         <h1 id="hero-title">Malab</h1>
         <p class="lede">
-          Somali cooking on Uxbridge Road. Slow-cooked lamb, spiced rice, sambus and shaah, from breakfast until late.
+          Somali restaurant on Uxbridge Road. Open every day from 8am to 11pm.
         </p>
         <p class="hero-address">{restaurant.street}, {restaurant.area}, {restaurant.postcode}</p>
         <ul class="hero-meta">
@@ -45,9 +46,10 @@ const signatures = [
           <li>Daily {restaurant.hours.label}</li>
         </ul>
         <div class="hero-actions">
-          <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order on Deliveroo</a>
+          <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
+          <OrderLink brand="ubereats" href={restaurant.uberEats.href} />
           <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>Call {restaurant.phoneDisplay}</a>
-          <a class="text-link" href={href("/menu")}>Read the menu</a>
+          <a class="text-link" href={href("/menu")}>View the menu</a>
         </div>
       </div>
       <div class="hero-media">
@@ -87,15 +89,15 @@ const signatures = [
     <section class="section story" id="story" aria-labelledby="story-title">
       <div class="section-head">
         <div data-reveal>
-          <p class="eyebrow">The house</p>
-          <h2 id="story-title">Honey, spice, and a full day’s service.</h2>
+          <p class="eyebrow">The restaurant</p>
+          <h2 id="story-title">Somali food in West Ealing.</h2>
         </div>
         <div class="prose" data-reveal style="--d: 80ms">
           <p>
-            Malab is the Somali word for honey. At {restaurant.street} the kitchen cooks the Somali table: slow lamb, spiced rice, sambus and shaah, seven days a week, from eight in the morning until eleven at night.
+            Malab is a Somali restaurant at {restaurant.street}. The menu includes lamb hanid, beef suqaar, sambus, fish, rice and shaah.
           </p>
           <p>
-            Come in, or take it with you. The portions are generous, the room is calm, and there is a prayer room when you need one. Halal meat, cards on the table, and tea while you settle.
+            Dine in, or order for delivery. The restaurant is open every day from 8am to 11pm.
           </p>
         </div>
       </div>
@@ -108,8 +110,8 @@ const signatures = [
           />
         </figure>
         <blockquote class="pull" data-reveal style="--d: 100ms">
-          Malab. Somali for honey.
-          <span>Shaah Somali is {formatPrice(shaah.price)}: spiced tea with milk, the first thing on the table.</span>
+          Somali dishes, served all day.
+          <span>Shaah Somali, spiced tea with milk, is {formatPrice(shaah.price)} on the menu.</span>
         </blockquote>
       </div>
     </section>
@@ -118,10 +120,10 @@ const signatures = [
       <div class="section-head">
         <div data-reveal>
           <p class="eyebrow">From the menu</p>
-          <h2 id="sig-title">Four places to start.</h2>
+          <h2 id="sig-title">A few dishes to start with.</h2>
         </div>
         <p class="measure" data-reveal style="--d: 80ms">
-          Lamb hanid, sea bass, a sharp salad, and shaah. Start here, then stay for the platter.
+          Lamb hanid, sea bass, salad and Somali tea. Prices are shown with each dish.
         </p>
       </div>
       <div class="sig-grid">
@@ -145,10 +147,10 @@ const signatures = [
       <div class="section-head">
         <div data-reveal>
           <p class="eyebrow">The menu</p>
-          <h2 id="menu-title">A short list. The rest is one page away.</h2>
+          <h2 id="menu-title">More from the menu.</h2>
         </div>
         <p class="measure" data-reveal style="--d: 80ms">
-          Mains come with rice, pasta, soor, chapati, or mixed vegetables. The full list is one page away.
+          Mains are served with rice, pasta, soor, chapati or mixed vegetables. The full menu is on the next page.
         </p>
       </div>
       <div class="dish-list" data-reveal>
@@ -166,7 +168,7 @@ const signatures = [
         }
       </div>
       <p data-reveal>
-        <a class="btn btn-ink" href={href("/menu")}>Open the full menu</a>
+        <a class="btn btn-ink" href={href("/menu")}>View the full menu</a>
       </p>
     </section>
 
@@ -210,28 +212,14 @@ const signatures = [
           </p>
         </div>
       </div>
-      <h2 id="reviews-title" class="sr-only">What guests mention</h2>
-      <div class="themes">
-        <article class="theme" data-reveal>
-          <h3>The cooking</h3>
-          <p>Lamb hanid, generous plates, and prices that stay in the £10–20 range. Finish with timiir cake, {formatPrice(timiir.price)}.</p>
-        </article>
-        <article class="theme" data-reveal style="--d: 80ms">
-          <h3>The welcome</h3>
-          <p>A warm welcome, a calm room, and a prayer room. Shaah while you look at the menu.</p>
-        </article>
-        <article class="theme" data-reveal style="--d: 140ms">
-          <h3>The day</h3>
-          <p>Breakfast through late evening. Dine in, or take it home. Cards and contactless.</p>
-        </article>
-      </div>
+      <h2 id="reviews-title" class="sr-only">Ratings</h2>
     </section>
 
     <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="gallery-head" data-reveal>
-        <p class="eyebrow">The table</p>
-        <h2 id="gallery-title">Rice, lamb, and the long lunch.</h2>
-        <p>Platters for the middle of the table, fish with a cold shake, and something sweet to close.</p>
+        <p class="eyebrow">Photos</p>
+        <h2 id="gallery-title">Food and the dining room.</h2>
+        <p>Dishes and the dining room at Malab.</p>
       </div>
       <div class="gallery-grid">
         <figure class="frame shot-wide" data-reveal>
@@ -256,8 +244,8 @@ const signatures = [
         </figure>
         <div data-reveal style="--d: 80ms">
           <p class="eyebrow">Book</p>
-          <h2 id="book-title">Hold a table.</h2>
-          <p class="measure">Daily from 8am until 11pm. Tell us the size of the party and the time, and the room will be ready.</p>
+          <h2 id="book-title">Book a table.</h2>
+          <p class="measure">Open every day from 8am to 11pm. Call {restaurant.phoneDisplay}, or leave your details and call to confirm.</p>
           <BookForm />
         </div>
       </div>
@@ -267,7 +255,7 @@ const signatures = [
       <div class="visit-grid">
         <div>
           <p class="eyebrow">Visit</p>
-          <h2 id="visit-title">On Uxbridge Road, all day.</h2>
+          <h2 id="visit-title">157 Uxbridge Road.</h2>
           <p class="open-pill" data-open-pill>
             <span class="dot" aria-hidden="true"></span>
             <span data-open-label>Daily {restaurant.hours.label}</span>
@@ -298,11 +286,9 @@ const signatures = [
             </tbody>
           </table>
           <ul class="facts">
-            <li>West Ealing station is a short walk, on the Elizabeth line. Dane Road is the nearest bus stop.</li>
-            <li>On Uxbridge Road, near Mattock Lane.</li>
-            <li>Dine in or take away. Groups are welcome.</li>
-            <li>A prayer room is here when you need it.</li>
-            <li>Halal kitchen. Cards and contactless.</li>
+            <li>Open every day, {restaurant.hours.label}.</li>
+            <li>West Ealing, near Mattock Lane.</li>
+            <li>Dine in, or order for delivery.</li>
           </ul>
         </div>
         <div class="map-wrap">
@@ -319,32 +305,24 @@ const signatures = [
       <div class="section-head">
         <div>
           <p class="eyebrow">Order</p>
-          <h2 id="order-title">Dinner, sent to the door.</h2>
+          <h2 id="order-title">Order for delivery.</h2>
         </div>
-        <p class="measure">The same kitchen, packed for home. Or call and we’ll keep a table.</p>
+        <p class="measure">The menu is available on Deliveroo and Uber Eats. To book a table, call {restaurant.phoneDisplay}.</p>
       </div>
       <div class="order-grid">
-        <a class="order-card" href={restaurant.deliveroo.href}>
-          <div>
-            <h3>Deliveroo</h3>
-            <p>{restaurant.deliveroo.rating} from {restaurant.deliveroo.count} ratings.</p>
-          </div>
-          <span class="btn btn-honey">Order on Deliveroo</span>
-        </a>
-        <a class="order-card" href={restaurant.uberEats.href}>
-          <div>
-            <h3>Uber Eats</h3>
-            <p>{restaurant.uberEats.rating}/5 from {restaurant.uberEats.count} reviews.</p>
-          </div>
-          <span class="btn btn-ghost">Order on Uber Eats</span>
-        </a>
-        <a class="order-card" href={href("/#book")}>
-          <div>
-            <h3>A table</h3>
-            <p>Name the hour. We’ll have the room ready.</p>
-          </div>
-          <span class="btn btn-ghost">Book</span>
-        </a>
+        <div class="order-card">
+          <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
+          <p>{restaurant.deliveroo.rating} from {restaurant.deliveroo.count} ratings.</p>
+        </div>
+        <div class="order-card">
+          <OrderLink brand="ubereats" href={restaurant.uberEats.href} />
+          <p>{restaurant.uberEats.rating}/5 from {restaurant.uberEats.count} reviews.</p>
+        </div>
+        <div class="order-card">
+          <h3>Book a table</h3>
+          <p>Call {restaurant.phoneDisplay}, or send a request and call to confirm.</p>
+          <a class="btn btn-ink" href={href("/#book")}>Book</a>
+        </div>
       </div>
     </section>
   </main>

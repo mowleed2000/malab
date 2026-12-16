@@ -124,7 +124,7 @@ export const menu: MenuCategory[] = [
   {
     id: "platters",
     name: "Family platters",
-    blurb: "Shared plates of lamb hanid with rice or pasta, and a choice of the other mains.",
+    blurb: "Served with rice, pasta or federation.",
     items: [
       {
         name: "Platter for 2",
@@ -207,7 +207,7 @@ export const menu: MenuCategory[] = [
   {
     id: "kids",
     name: "Kids",
-    blurb: "Each children’s dish is listed as served with fries and a drink.",
+    blurb: "Served with fries and a drink.",
     items: [
       { name: "Chicken burger", description: "Served with fries and a drink.", price: 7 },
       { name: "Chicken nuggets", description: "Served with fries and a drink.", price: 7 },
@@ -342,7 +342,7 @@ export const menu: MenuCategory[] = [
     id: "mojitos",
     name: "Mojitos",
     drinks: true,
-    blurb: "Fruit mojitos, shaken to order.",
+    blurb: undefined,
     items: [
       {
         name: "Classic",
@@ -398,7 +398,7 @@ export const menu: MenuCategory[] = [
     id: "fresh",
     name: "Fresh juices",
     drinks: true,
-    blurb: "Pressed to order.",
+    blurb: undefined,
     items: [
       {
         name: "Orange (fresh)",
@@ -452,7 +452,7 @@ export const filters = [
 export const glossary = [
   {
     term: "Malab",
-    note: "The Somali word for honey, and the name of the house.",
+    note: "The Somali word for honey.",
   },
   {
     term: "Hanid",

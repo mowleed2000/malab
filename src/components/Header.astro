@@ -1,4 +1,5 @@
 ---
+import OrderLink from "./OrderLink.astro";
 import { href } from "../data/paths";
 import { restaurant } from "../data/restaurant";
 
@@ -24,7 +25,7 @@ const links = [
   </nav>
   <div class="header-actions">
     <a class="btn btn-ghost" href={href("/#book")}>Book</a>
-    <a class="btn btn-honey" href={restaurant.deliveroo.href}>Order</a>
+    <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
   </div>
   <details class="nav">
     <summary>
@@ -38,7 +39,8 @@ const links = [
       </div>
       <div class="hero-actions">
         <a class="btn btn-ink" href={href("/#book")}>Book a table</a>
-        <a class="btn btn-ghost" href={restaurant.deliveroo.href}>Order on Deliveroo</a>
+        <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
+        <OrderLink brand="ubereats" href={restaurant.uberEats.href} />
         <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>{restaurant.phoneDisplay}</a>
       </div>
     </div>

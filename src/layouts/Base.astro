@@ -27,7 +27,6 @@ const schema = {
   priceRange: restaurant.priceRange,
   telephone: restaurant.phoneTel,
   currenciesAccepted: "GBP",
-  paymentAccepted: "Credit card, debit card, contactless",
   address: {
     "@type": "PostalAddress",
     streetAddress: restaurant.street,
@@ -57,7 +56,7 @@ const schema = {
     worstRating: 1,
   },
   hasMenu: absoluteUrl(Astro.site, "/menu"),
-  sameAs: [restaurant.deliveroo.href, restaurant.uberEats.href, restaurant.tiktok, restaurant.maps, restaurant.fsa],
+  sameAs: [restaurant.deliveroo.href, restaurant.uberEats.href, restaurant.maps],
   ...(canonical ? { url: canonical } : {}),
   ...(imageUrl ? { image: imageUrl } : {}),
 };
@@ -70,7 +69,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#14110e" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
     <link rel="manifest" href={asset("manifest.webmanifest")} />
     {canonical && <link rel="canonical" href={canonical} />}

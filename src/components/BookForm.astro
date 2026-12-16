@@ -42,7 +42,7 @@ const sizes = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
     </label>
     <label class="book-notes">
       Notes
-      <textarea name="notes" rows="3" maxlength="400" placeholder="A high chair, a quiet corner, a celebration"></textarea>
+      <textarea name="notes" rows="3" maxlength="400" placeholder="Any special requests"></textarea>
     </label>
   </div>
   <p class="book-error" data-book-error hidden>Add your name, phone, email, date, time and party size.</p>
@@ -50,8 +50,8 @@ const sizes = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 </form>
 
 <div class="book-done" data-book-done hidden>
-  <p class="eyebrow">The table</p>
-  <h3>We’ll have it ready.</h3>
+  <p class="eyebrow">Request received</p>
+  <h3>Please call to confirm.</h3>
   <p data-book-summary></p>
   <button class="btn btn-ghost" type="button" data-book-reset>Change the details</button>
 </div>
@@ -95,7 +95,7 @@ const sizes = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
         month: "long",
       });
       const guests = party === "12" ? "12 or more" : party;
-      summary.textContent = `${name}, a table for ${guests} on ${when} at ${time}. We’ll see you at 157 Uxbridge Road. Call 020 8922 3277 if the plan changes.`;
+      summary.textContent = `${name}, a table for ${guests} on ${when} at ${time}. Please call 020 8922 3277 to confirm.`;
       form.hidden = true;
       done.hidden = false;
     });

@@ -1,15 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
+import { href } from "../data/paths";
 ---
 
 <Base title="Page not found | Malab Somali Restaurant" description="That page is not on the Malab website.">
   <main id="main" class="page-hero">
     <p class="eyebrow">404</p>
-    <h1>This page is not on the menu.</h1>
-    <p class="lede">The restaurant is still at 157 Uxbridge Road. The menu and the phone number are one step away.</p>
+    <h1>Page not found.</h1>
+    <p class="lede">Malab is at 157 Uxbridge Road, West Ealing. The menu and phone number are on the home page.</p>
     <div class="hero-actions">
-      <a class="btn btn-honey" href="/">Back home</a>
-      <a class="btn btn-ghost" href="/menu">See the menu</a>
+      <a class="btn btn-ink" href={href("/")}>Back home</a>
+      <a class="btn btn-ghost" href={href("/menu")}>View the menu</a>
     </div>
   </main>
 </Base>

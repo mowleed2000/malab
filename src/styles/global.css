@@ -1,22 +1,28 @@
 :root {
-  --ink: #14110e;
-  --ink-soft: #2a221b;
-  --cream: #f3eee6;
-  --cream-2: #e7dfd2;
-  --paper: #faf7f2;
-  --honey: #e0ae55;
-  --honey-deep: #7a4e12;
-  --palm: #132e29;
-  --palm-2: #1c433b;
-  --line: rgba(20, 17, 14, 0.14);
-  --line-strong: rgba(20, 17, 14, 0.28);
-  --line-light: rgba(243, 238, 230, 0.2);
+  --ink: #1c1916;
+  --ink-soft: #5c534b;
+  --cream: #ffffff;
+  --cream-2: #f6f3ef;
+  --paper: #ffffff;
+  --honey: #c9842a;
+  --honey-deep: #7a4b12;
+  --palm: #f7f4f0;
+  --palm-2: #efeae3;
+  --line: rgba(28, 25, 22, 0.12);
+  --line-strong: rgba(28, 25, 22, 0.28);
+  --line-light: rgba(28, 25, 22, 0.16);
   --serif: "Fraunces Variable", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   --sans: "Outfit Variable", "Avenir Next", "Segoe UI", sans-serif;
   --header: 4.6rem;
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
   --shadow: 0 24px 60px rgba(20, 17, 14, 0.18);
-  color-scheme: light;
+  color-scheme: only light;
+}
+
+html,
+body {
+  background: #fff;
+  overflow-x: clip;
 }
 
 *,
@@ -70,7 +76,7 @@ a {
 .band :focus-visible,
 .sig :focus-visible,
 .reviews :focus-visible {
-  outline-color: var(--cream);
+  outline-color: var(--honey-deep);
 }
 
 .skip {
@@ -123,14 +129,14 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 0 clamp(1.1rem, 3vw, 2.2rem);
-  color: var(--cream);
-  background: linear-gradient(to bottom, rgba(12, 9, 7, 0.72), rgba(12, 9, 7, 0));
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.94);
   transition: background 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
 .header.is-solid,
 .header:has(.nav[open]) {
-  background: #f3eee6;
+  background: #fff;
   color: var(--ink);
   box-shadow: 0 1px 0 var(--line);
 }
@@ -160,7 +166,7 @@ a {
 }
 
 .nav-inline a[aria-current="page"] {
-  color: var(--honey);
+  color: var(--honey-deep);
 }
 
 .header-actions {
@@ -214,26 +220,45 @@ a {
   position: fixed;
   z-index: 46;
   inset: var(--header) 0 0 0;
-  background: var(--cream);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #fff;
   color: var(--ink);
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.5rem clamp(1.2rem, 4vw, 2rem) 2rem;
-  overflow: auto;
+  gap: 1.5rem;
+  padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-.nav-panel .btn {
-  white-space: nowrap;
-  letter-spacing: 0.08em;
-}
-
-.nav-panel a {
+.nav-panel-links a {
   font-family: var(--serif);
-  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-size: clamp(1.8rem, 9vw, 2.6rem);
   font-weight: 500;
   letter-spacing: -0.04em;
   text-decoration: none;
   line-height: 1.15;
+  max-width: 100%;
+}
+
+.nav-panel .hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+}
+
+.nav-panel .btn,
+.nav-panel .order-link {
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  letter-spacing: 0;
+  box-sizing: border-box;
 }
 
 .nav-panel-links {
@@ -295,8 +320,8 @@ html:has(.nav[open]) {
   display: grid;
   grid-template-columns: minmax(300px, 0.92fr) 1.15fr;
   min-height: 100svh;
-  background: var(--ink);
-  color: var(--cream);
+  background: #fff;
+  color: var(--ink);
   overflow: clip;
 }
 
@@ -323,7 +348,7 @@ html:has(.nav[open]) {
 .sig .eyebrow,
 .reviews .eyebrow,
 .band .eyebrow {
-  color: #f0c56d;
+  color: #6e410c;
 }
 
 .hero h1,
@@ -346,7 +371,7 @@ html:has(.nav[open]) {
   margin: 1.4rem 0 0;
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.55;
-  color: rgba(243, 238, 230, 0.88);
+  color: var(--ink-soft);
 }
 
 .hero-address {
@@ -380,7 +405,7 @@ html:has(.nav[open]) {
 
 .text-link {
   align-self: center;
-  color: var(--honey);
+  color: var(--honey-deep);
   font-size: 0.92rem;
 }
 
@@ -462,8 +487,8 @@ html:has(.nav[open]) {
 .marquee {
   overflow: hidden;
   background: var(--palm);
-  color: var(--cream);
-  border-block: 1px solid rgba(224, 174, 85, 0.35);
+  color: var(--ink);
+  border-block: 1px solid var(--line);
 }
 
 .marquee-track {
@@ -591,7 +616,7 @@ h2 {
 .sig {
   position: relative;
   background: var(--palm);
-  color: var(--cream);
+  color: var(--ink);
   overflow: clip;
 }
 
@@ -780,9 +805,12 @@ h2 {
 
 .menu-search input {
   flex: 1;
+  min-width: 0;
   min-height: 48px;
   border: 1px solid var(--line-strong);
-  background: white;
+  background: #fff;
+  color: var(--ink);
+  color-scheme: light;
   border-radius: 999px;
   padding: 0 1rem;
 }
@@ -866,9 +894,10 @@ h2 {
 }
 
 .page-hero {
-  background: var(--ink);
-  color: var(--cream);
+  background: #fff;
+  color: var(--ink);
   padding: calc(var(--header) + 2.5rem) clamp(1.2rem, 4vw, 3.5rem) 3rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .page-hero h1 {
@@ -880,8 +909,9 @@ h2 {
 }
 
 .reviews {
-  background: var(--ink);
-  color: var(--cream);
+  background: #fff;
+  color: var(--ink);
+  border-block: 1px solid var(--line);
 }
 
 .rating-row {
@@ -940,7 +970,7 @@ h2 {
 
 .stat span {
   display: block;
-  color: rgba(243, 238, 230, 0.75);
+  color: var(--ink-soft);
   font-size: 0.92rem;
 }
 
@@ -954,8 +984,8 @@ h2 {
 .theme {
   margin: 0;
   padding: 1.2rem 1.15rem 1.3rem;
-  background: rgba(243, 238, 230, 0.04);
-  border: 1px solid var(--line-light);
+  background: var(--cream-2);
+  border: 1px solid var(--line);
 }
 
 .theme h3 {
@@ -965,7 +995,7 @@ h2 {
 
 .theme p {
   margin: 0;
-  color: rgba(243, 238, 230, 0.82);
+  color: var(--ink-soft);
 }
 
 .gallery-head p {
@@ -990,7 +1020,7 @@ h2 {
 }
 
 .reviews .caption {
-  color: rgba(243, 238, 230, 0.82);
+  color: var(--ink-soft);
 }
 
 .visit-grid {
@@ -1108,6 +1138,10 @@ address {
   gap: 0.85rem 1rem;
 }
 
+.book-grid > * {
+  min-width: 0;
+}
+
 .book-grid label,
 .book-notes {
   display: grid;
@@ -1128,7 +1162,9 @@ address {
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--line-strong);
-  background: white;
+  background: #fff;
+  color: var(--ink);
+  color-scheme: light;
   border-radius: 12px;
   padding: 0.7rem 0.85rem;
   letter-spacing: 0;
@@ -1168,9 +1204,9 @@ address {
 
 .band {
   background:
-    radial-gradient(circle at 90% 10%, rgba(224, 174, 85, 0.28), transparent 24rem),
-    var(--ink);
-  color: var(--cream);
+    radial-gradient(circle at 90% 10%, rgba(201, 132, 42, 0.14), transparent 24rem),
+    #fff;
+  color: var(--ink);
 }
 
 .order-grid {
@@ -1203,7 +1239,7 @@ a.order-card:hover {
 
 .order-card p {
   margin: 0.4rem 0 0;
-  color: rgba(243, 238, 230, 0.78);
+  color: var(--ink-soft);
 }
 
 .footer {
@@ -1393,7 +1429,10 @@ html.enhance [data-reveal].is-in {
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
     padding: 0.65rem 0.7rem calc(0.65rem + env(safe-area-inset-bottom));
-    background: rgba(20, 17, 14, 0.96);
+    background: #fff;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 30px rgba(28, 25, 22, 0.06);
     transition: transform 0.35s var(--ease);
   }
 
@@ -1405,8 +1444,11 @@ html.enhance [data-reveal].is-in {
     padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
   }
 
-  .dock .btn {
+  .dock .btn,
+  .dock .order-link {
     width: 100%;
+    min-width: 0;
+    padding-inline: 0.45rem;
   }
 }
 
@@ -1455,6 +1497,77 @@ html.enhance [data-reveal].is-in {
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+
+.order-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.order-link svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.order-link.deliveroo {
+  background: #00ccbc;
+  color: #fff;
+}
+
+.order-link.deliveroo svg {
+  width: 26px;
+  height: 26px;
+}
+
+.order-word {
+  font-weight: 650;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.order-link.ubereats {
+  background: #fff;
+  color: #000;
+  border-color: #111;
+}
+
+.order-link.ubereats svg {
+  width: 78px;
+  height: 30px;
+}
+
+.footer .order-links {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+  margin-top: 0.55rem;
+}
+
+.nav-panel .order-link.ubereats svg {
+  width: 92px;
+  height: 36px;
+}
+
+@media (max-width: 380px) {
+  .dock .order-word {
+    font-size: 0.92rem;
+  }
+
+  .dock .order-link.deliveroo svg {
+    width: 22px;
+    height: 22px;
   }
 }
 
