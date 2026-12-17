@@ -1,11 +1,11 @@
 :root {
-  --ink: #1c1916;
-  --ink-soft: #5c534b;
+  --ink: #1a1612;
+  --ink-soft: #5e564e;
   --cream: #ffffff;
-  --cream-2: #f6f3ef;
+  --cream-2: #faf7f2;
   --paper: #ffffff;
-  --honey: #c9842a;
-  --honey-deep: #7a4b12;
+  --honey: #c4963e;
+  --honey-deep: #b5842d;
   --palm: #f7f4f0;
   --palm-2: #efeae3;
   --line: rgba(28, 25, 22, 0.12);
@@ -142,6 +142,10 @@ a {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
   font-family: var(--serif);
   font-weight: 520;
   font-style: italic;
@@ -149,6 +153,13 @@ a {
   letter-spacing: -0.04em;
   text-decoration: none;
   line-height: 1;
+  color: inherit;
+}
+
+.logo .crest {
+  width: 2.05rem;
+  height: 2.05rem;
+  flex: 0 0 auto;
 }
 
 .nav-inline {

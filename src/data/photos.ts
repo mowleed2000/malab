@@ -1,27 +1,21 @@
-import hero from "../assets/photos/hero.jpg";
-import lamb from "../assets/photos/lamb.jpg";
-import fish from "../assets/photos/fish.jpg";
-import salad from "../assets/photos/salad.jpg";
-import shaah from "../assets/photos/shaah.jpg";
-import interior from "../assets/photos/interior.jpg";
-import feast from "../assets/photos/feast.jpg";
-import dessert from "../assets/photos/dessert.jpg";
-import table from "../assets/photos/table.jpg";
-import soup from "../assets/photos/soup.jpg";
-import shake from "../assets/photos/shake.jpg";
-import spread from "../assets/photos/spread.jpg";
+import hero from "../assets/editorial/hero.jpg";
+import hanid from "../assets/editorial/hanid.jpg";
+import suqaar from "../assets/editorial/suqaar.jpg";
+import platter from "../assets/editorial/platter.jpg";
+import sambus from "../assets/editorial/sambus.jpg";
+import shaah from "../assets/editorial/shaah.jpg";
+import salad from "../assets/gallery/salad.jpg";
+import fish from "../assets/gallery/fish.jpg";
+import dessert from "../assets/gallery/dessert.jpg";
 
 export const photos = {
   hero,
-  lamb,
-  fish,
-  salad,
+  hanid,
+  suqaar,
+  platter,
+  sambus,
   shaah,
-  interior,
-  feast,
+  salad,
+  fish,
   dessert,
-  table,
-  soup,
-  shake,
-  spread,
 };

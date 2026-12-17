@@ -1,5 +1,5 @@
 ---
-import OrderLink from "./OrderLink.astro";
+import Crest from "./Crest.astro";
 import { href } from "../data/paths";
 import { restaurant } from "../data/restaurant";
 
@@ -13,7 +13,10 @@ const links = [
 ---
 
 <header class="header" data-header transition:persist="header">
-  <a class="logo" href={href("/")}>Malab</a>
+  <a class="logo" href={href("/")}>
+    <Crest />
+    <span>Malab</span>
+  </a>
   <nav class="nav-inline" aria-label="Primary">
     {
       links.map((link) => (
@@ -24,8 +27,7 @@ const links = [
     }
   </nav>
   <div class="header-actions">
-    <a class="btn btn-ghost" href={href("/#book")}>Book</a>
-    <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
+    <a class="btn btn-gold" href={href("/#book")}>Book a table</a>
   </div>
   <details class="nav">
     <summary>
@@ -34,13 +36,12 @@ const links = [
     </summary>
     <div class="nav-panel">
       <div class="nav-panel-links">
-        <a href={href("/")}>Home</a>
-        {links.map((link) => <a href={href(link.href)}>{link.label}</a>)}
+        <a href={href("/")} style="--i:0">Home</a>
+        {links.map((link, index) => <a href={href(link.href)} style={`--i:${index + 1}`}>{link.label}</a>)}
       </div>
       <div class="hero-actions">
-        <a class="btn btn-ink" href={href("/#book")}>Book a table</a>
-        <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
-        <OrderLink brand="ubereats" href={restaurant.uberEats.href} />
+        <a class="btn btn-gold" href={href("/#book")}>Book a table</a>
+        <a class="btn btn-ghost" href={href("/menu")}>Explore menu</a>
         <a class="btn btn-ghost" href={`tel:${restaurant.phoneTel}`}>{restaurant.phoneDisplay}</a>
       </div>
     </div>

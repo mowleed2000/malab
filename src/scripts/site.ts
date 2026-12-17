@@ -101,19 +101,33 @@ export function init() {
   const progress = document.querySelector<HTMLElement>("[data-progress]");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const onScroll = () => {
+  let ticking = false;
+  const paintScroll = () => {
     const y = window.scrollY;
     header?.classList.toggle("is-solid", y > 12);
     if (progress) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     }
-    const media = document.querySelector<HTMLElement>(".hero-media img");
-    if (media && !reduce && window.innerWidth > 900) {
-      media.style.transform = `translate3d(0, ${Math.min(y, 700) * 0.12}px, 0) scale(1.08)`;
+    if (!reduce) {
+      for (const frame of document.querySelectorAll<HTMLElement>("[data-parallax]")) {
+        const img = frame.querySelector("img");
+        if (!img) continue;
+        const rect = frame.getBoundingClientRect();
+        const shift = (rect.top / window.innerHeight - 0.4) * -18;
+        img.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) scale(1.06)`;
+      }
     }
   };
-  onScroll();
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      paintScroll();
+    });
+  };
+  paintScroll();
   window.addEventListener("scroll", onScroll, { passive: true, signal });
 
   if (!reduce) {
@@ -145,6 +159,33 @@ export function init() {
     dot?.classList.toggle("is-open", open);
     dot?.classList.toggle("is-closed", !open);
     if (label) label.textContent = open ? "Open now · until 11pm" : "Closed now · opens 8am";
+  }
+
+  if (!reduce) {
+    const counter = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          const target = Number(el.dataset.countup);
+          const decimals = Number(el.dataset.decimals ?? "0");
+          const started = performance.now();
+          const duration = 1200;
+          const step = (now: number) => {
+            const t = Math.min(1, (now - started) / duration);
+            const eased = 1 - (1 - t) ** 3;
+            const value = target * eased;
+            el.textContent = decimals ? value.toFixed(decimals) : String(Math.round(value));
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          counter.unobserve(el);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    observers.push(counter);
+    for (const el of document.querySelectorAll<HTMLElement>("[data-countup]")) counter.observe(el);
   }
 
   const menuRoot = document.querySelector<HTMLElement>("[data-menu]");

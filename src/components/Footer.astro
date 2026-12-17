@@ -1,4 +1,5 @@
 ---
+import Crest from "./Crest.astro";
 import OrderLink from "./OrderLink.astro";
 import { href } from "../data/paths";
 import { restaurant } from "../data/restaurant";
@@ -7,7 +8,10 @@ import { restaurant } from "../data/restaurant";
 <footer class="footer">
   <div class="footer-grid">
     <div>
-      <strong>Malab Somali Restaurant</strong>
+      <a class="logo footer-logo" href={href("/")}>
+        <Crest />
+        <span>Malab</span>
+      </a>
       <p>
         {restaurant.street}<br />
         {restaurant.area}, {restaurant.city} {restaurant.postcode}
@@ -40,5 +44,5 @@ import { restaurant } from "../data/restaurant";
 
 <div class="dock" data-dock transition:persist="dock">
   <a class="btn btn-ghost" href={href("/#book")}>Book</a>
-  <OrderLink brand="deliveroo" href={restaurant.deliveroo.href} />
+  <a class="btn btn-gold" href={href("/menu")}>Menu</a>
 </div>
